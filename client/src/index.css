@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ───────────────────────── design tokens (light default / .dark) ───────────── */
+:root {
+  --c-surface: #ffffff;
+  --c-panel: #f5f5f5;
+  --c-elevated: #e5e5e5;
+  --c-hover: #d4d4d4;
+  --c-ink: #171717;
+  --c-subtle: #404040;
+  --c-muted: #525252;
+  --c-faint: #737373;
+  --c-line: #e5e5e5;
+  --c-accent: #2563eb;
+  --c-accent-hover: #1d4ed8;
+  --c-up: #00c853;
+  --c-down: #d50000;
+  color-scheme: light;
+}
+.dark {
+  --c-surface: #0a0a0a;
+  --c-panel: #171717;
+  --c-elevated: #262626;
+  --c-hover: #404040;
+  --c-ink: #f5f5f5;
+  --c-subtle: #d4d4d4;
+  --c-muted: #a3a3a3;
+  --c-faint: #737373;
+  --c-line: #2a2a2a;
+  --c-accent: #2563eb;
+  --c-accent-hover: #3b82f6;
+  --c-up: #00e676;
+  --c-down: #ff1744;
+  color-scheme: dark;
+}
+
+/* ───────────────────────── react-mosaic — token-themed ─────────────────────────
+   Scoped under `.mosaic.ht-mosaic` (passed via <Mosaic className="ht-mosaic">) to
+   out-specify the library defaults. Tiles are cards with a single thin border and a
+   gap between them; the library's extra divider line in the gap is hidden (shown as
+   an accent only on hover-to-resize). Colours from tokens → flips with the theme. */
+.mosaic.ht-mosaic {
+  background: transparent;
+}
+.mosaic.ht-mosaic .mosaic-root {
+  top: 8px;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+}
+.mosaic.ht-mosaic .mosaic-tile {
+  margin: 4px;
+}
+.mosaic.ht-mosaic .mosaic-window,
+.mosaic.ht-mosaic .mosaic-preview {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--c-line);
+}
+.mosaic.ht-mosaic .mosaic-window .mosaic-window-toolbar {
+  height: 30px;
+  background: var(--c-panel);
+  border-bottom: 1px solid var(--c-line);
+  box-shadow: none;
+}
+.mosaic.ht-mosaic .mosaic-window .mosaic-window-title {
+  color: var(--c-ink);
+}
+.mosaic.ht-mosaic .mosaic-window .mosaic-window-body {
+  background: var(--c-surface);
+  color: var(--c-ink);
+}
+/* hide the library's divider line in the gap; show accent only when resizing */
+.mosaic.ht-mosaic .mosaic-split,
+.mosaic.ht-mosaic .mosaic-split:hover {
+  background: transparent;
+}
+.mosaic.ht-mosaic .mosaic-split .mosaic-split-line {
+  background: transparent;
+  transition: background 0.15s;
+}
+.mosaic.ht-mosaic .mosaic-split:hover .mosaic-split-line {
+  background: var(--c-accent);
+}
+.mosaic.ht-mosaic .mosaic-split.-row:hover .mosaic-split-line {
+  left: 2.5px;
+  right: 2.5px;
+}
+.mosaic.ht-mosaic .mosaic-split.-column:hover .mosaic-split-line {
+  top: 2.5px;
+  bottom: 2.5px;
+}

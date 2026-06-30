@@ -1,0 +1,26 @@
+{
+  "name": "happy-trader",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "typecheck": "npm -ws run typecheck --if-present",
+    "test": "npm -ws run test --if-present",
+    "e2e": "playwright test",
+    "e2e:report": "playwright show-report",
+    "ci": "npm run typecheck && npm run test && npm run build",
+    "build": "npm -w client run build",
+    "dev": "npm -w server run dev",
+    "start": "npm -w server run start"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1"
+  }
+}

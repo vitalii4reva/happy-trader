@@ -1,0 +1,49 @@
+# ── deps ──────────────────────────────────────────
+node_modules/
+.pnp.*
+.yarn/*
+
+# ── build output ──────────────────────────────────
+dist/
+build/
+client/dist/
+server/dist/
+*.tsbuildinfo
+
+# ── env / secrets (репо ПУБЛІЧНИЙ — ключі лише на сервері) ──
+.env
+.env.*
+!.env.example
+
+# ── database (persisted state, не для git) ────────
+*.sqlite
+*.sqlite3
+*.db
+data/
+
+# ── PRIVATE: контекст співбесіди, не для публічного репо ──
+init-task.md
+*.private.md
+private/
+
+# ── logs / coverage / tmp ─────────────────────────
+*.log
+logs/
+coverage/
+.vite/
+playwright-report/
+test-results/
+.playwright-mcp/
+hp-*.png
+
+# ── editor / OS ───────────────────────────────────
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# stray Playwright screenshots in repo root
+/*.png
+
+# ── easter-egg media (copyrighted Star Wars assets — deployed, NOT committed) ──
+client/public/easteregg/
