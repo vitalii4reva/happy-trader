@@ -23,7 +23,7 @@ feeds while charts still start from real prices. See [Key design decisions](#key
 - **Light / dark theme** — follows the OS by default, switchable, persisted in the DB (survives
   reload and re-login).
 - **One-click demos** — a starter layout (one widget seeded in the error state to show the
-  per-widget error + retry UI) and a 20-widget stress layout.
+  per-widget error + retry UI) and a 21-widget stress layout.
 - **Auth** — JWT in an httpOnly cookie; a `demo` user is seeded on first run.
 
 ## Tech stack

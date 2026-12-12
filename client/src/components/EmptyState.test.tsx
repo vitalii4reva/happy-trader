@@ -9,7 +9,7 @@ test('renders all three CTAs and fires their callbacks', () => {
   render(<EmptyState onAdd={onAdd} onDemo={onDemo} onBigDemo={onBigDemo} />);
   fireEvent.click(screen.getByRole('button', { name: /add widget/i }));
   fireEvent.click(screen.getByRole('button', { name: /^load demo layout$/i }));
-  fireEvent.click(screen.getByRole('button', { name: /20-widget demo/i }));
+  fireEvent.click(screen.getByRole('button', { name: /21-widget demo/i }));
   expect(onAdd).toHaveBeenCalledOnce();
   expect(onDemo).toHaveBeenCalledOnce();
   expect(onBigDemo).toHaveBeenCalledOnce();

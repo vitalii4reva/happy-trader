@@ -178,9 +178,10 @@ export function createDashboardStore(root: RootStore): DashboardStore {
         await store.addWidget('pie', ['AAPL', 'TSLA', 'NVDA'], { demoError: true });
       },
 
-      /** A dense ~20-widget board across all types/symbols — a stress + showcase layout. */
+      /** A dense ~21-widget board across all types/symbols — a stress + showcase layout
+       *  (one widget seeded in the error state to show per-widget error + retry). */
       async loadBigDemo(): Promise<void> {
-        const specs: [WidgetType, string[]][] = [
+        const specs: [WidgetType, string[], Record<string, unknown>?][] = [
           ['candle', ['AAPL']],
           ['candle', ['MSFT']],
           ['candle', ['NVDA']],
@@ -201,11 +202,12 @@ export function createDashboardStore(root: RootStore): DashboardStore {
           ['datagrid', ['TSLA', 'AMZN', 'META', 'SPY']],
           ['text', []],
           ['text', []],
+          ['pie', ['AAPL', 'TSLA', 'NVDA'], { demoError: true }], // seeded in the error state
         ];
-        for (const [type, symbols] of specs) {
+        for (const [type, symbols, config] of specs) {
           const w = await apiFetch<Widget>('/widgets', {
             method: 'POST',
-            body: JSON.stringify({ type, symbols, config: defaultConfig(type) }),
+            body: JSON.stringify({ type, symbols, config: config ?? defaultConfig(type) }),
           });
           runInAction(() => {
             mountWidget(w);

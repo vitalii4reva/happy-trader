@@ -1,0 +1,463 @@
+/* Self-contained styles for the first-visit easter egg. Cinematic, asset-light:
+   the "Windows XP" backdrop is a pure CSS gradient (no copyrighted image). */
+
+.eg-root {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  user-select: none;
+  font-family: Tahoma, 'Segoe UI', Verdana, sans-serif;
+  transition: background 1.2s ease, opacity 1.4s ease;
+  background: transparent;
+}
+.eg-root.eg-dark {
+  background: #000;
+}
+.eg-root.eg-exit { /* gradual fade-out on "Escape his grasp" → reveals the app behind */
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- Windows-XP-"Bliss"-ish backdrop, asset-free ---- */
+.eg-xp {
+  position: absolute;
+  inset: 0;
+  background: #4a90d9 url('/easteregg/xp-bliss.jpg') center / cover no-repeat;
+  transition: filter 1.2s ease, opacity 1.2s ease;
+}
+.eg-turning .eg-xp { filter: grayscale(1) brightness(0.22) contrast(1.5); }
+.eg-dark .eg-xp { opacity: 0; }
+
+/* lightning + shake on the betrayal */
+.eg-root.eg-turning { animation: eg-shake 0.7s ease; }
+.eg-root.eg-turning::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  pointer-events: none;
+  animation: eg-flash 0.8s ease forwards;
+}
+
+/* hello-there clip */
+.eg-hello {
+  display: block;
+  width: 100%;
+  background: #000;
+}
+
+/* taunt line */
+.eg-taunt {
+  /* left/top set inline — JS anchors this to wherever the button just fled from */
+  position: absolute;
+  transform: translate(-50%, 0);
+  z-index: 3;
+  margin: 0;
+  width: max-content;
+  max-width: min(78vw, 380px);
+  text-align: center;
+  padding: 7px 16px;
+  border-radius: 5px;
+  border: 1px solid #b8d4f5;
+  background: rgba(255, 255, 255, 0.92);
+  font-weight: 700;
+  font-size: clamp(15px, 2.4vw, 24px);
+  color: #0b3a73;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.25);
+  animation: eg-pop 0.3s ease both;
+}
+
+/* the runaway CTA */
+.eg-cta { /* XP "Luna" green button */
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 11px 24px;
+  border: 1px solid #2b6a16;
+  border-radius: 7px;
+  cursor: pointer;
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(15px, 2.2vw, 19px);
+  color: #fff;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.45);
+  background: linear-gradient(#7bb84a 0%, #56a02f 9%, #44941f 48%, #387f17 92%, #2f6f13 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 6px 16px rgba(0, 0, 0, 0.4);
+  transition:
+    left 0.35s cubic-bezier(0.2, 0.9, 0.2, 1.4),
+    top 0.35s cubic-bezier(0.2, 0.9, 0.2, 1.4),
+    transform 0.2s ease;
+  animation: eg-glow 1.8s ease-in-out infinite;
+}
+.eg-cta:hover { transform: translate(-50%, -50%) scale(1.05); }
+.eg-cta-caught { animation: eg-wobble 0.6s ease; }
+.eg-turning .eg-cta {
+  color: #fff;
+  background: linear-gradient(#7a0b0b, #2a0000);
+  box-shadow: 0 0 44px #ff1a1a;
+  animation: none;
+}
+
+/* ---- Windows-XP window chrome around the clip ---- */
+.eg-xpwin {
+  position: absolute;
+  left: 50%;
+  top: 31%;
+  transform: translate(-50%, -50%);
+  width: min(46vw, 360px);
+  border: 3px solid #0831d9;
+  border-top: 0;
+  border-radius: 8px 8px 3px 3px;
+  background: #ece9d8;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  animation: eg-zoom-in 0.9s cubic-bezier(0.2, 0.9, 0.2, 1.2) both;
+}
+.eg-xpwin-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  padding: 0 4px 0 7px;
+  background: linear-gradient(#0058e6 0%, #3f8cf3 9%, #1467e8 38%, #0a59dd 88%, #0341b6 100%);
+}
+.eg-xpwin-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+}
+.eg-xpwin-ico,
+.eg-start-flag {
+  width: 15px;
+  height: 14px;
+  flex: none;
+  border-radius: 2px;
+  background:
+    linear-gradient(#f25022, #f25022) 0 0 / 47% 47% no-repeat,
+    linear-gradient(#7fba00, #7fba00) 100% 0 / 47% 47% no-repeat,
+    linear-gradient(#00a4ef, #00a4ef) 0 100% / 47% 47% no-repeat,
+    linear-gradient(#ffb900, #ffb900) 100% 100% / 47% 47% no-repeat;
+}
+.eg-xpwin-btns {
+  display: flex;
+  gap: 2px;
+}
+.eg-xpwin-btn {
+  position: relative;
+  width: 21px;
+  height: 21px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.eg-xpwin-btn::after { /* the white glyph (–, □, ×) every real XP button has */
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+.eg-min,
+.eg-max {
+  background: linear-gradient(#5ca6f5, #2f7adf 55%, #1c5fc4);
+}
+.eg-min::after { /* – */
+  width: 8px;
+  height: 2px;
+  bottom: 5px;
+  top: auto;
+  background: #fff;
+}
+.eg-max::after { /* □ */
+  width: 9px;
+  height: 8px;
+  border: 1.5px solid #fff;
+  border-radius: 1px;
+  background: transparent;
+}
+.eg-close {
+  background: linear-gradient(#f08260, #d8400f 55%, #ad2c08);
+}
+.eg-close::after { /* × */
+  width: 10px;
+  height: 10px;
+  background:
+    linear-gradient(#fff, #fff) center / 100% 2px no-repeat,
+    linear-gradient(#fff, #fff) center / 2px 100% no-repeat;
+  transform: rotate(45deg);
+}
+.eg-xpwin-body {
+  padding: 4px;
+}
+
+/* ---- XP taskbar ---- */
+.eg-taskbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 32px;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  pointer-events: none;
+  background: linear-gradient(#3168d5 0%, #4993e9 8%, #2f7adf 16%, #245fcf 90%, #1b50c4 100%);
+  border-top: 1px solid #5b9bf0;
+}
+.eg-start {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 24px 2px 11px;
+  color: #fff;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 17px;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.45);
+  background: radial-gradient(120% 150% at 30% 16%, #74c054 0%, #4ca031 36%, #3f9426 60%, #2f7014 100%);
+  border-radius: 0 11px 11px 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.eg-tray {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 4px 0;
+  padding: 0 12px;
+  color: #fff;
+  font-size: 12px;
+  background: linear-gradient(#1a64c4, #2b8fe4);
+  border-left: 1px solid #1a4eb8;
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.2);
+}
+
+/* dark / Vader scene */
+.eg-darkscene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+}
+.eg-vader-wrap {
+  position: relative;
+  z-index: 2;
+  animation: eg-vader-creep 13s ease-in-out 1s infinite alternate;
+}
+.eg-vader {
+  display: block;
+  width: min(58vw, 320px);
+  animation:
+    eg-vader-in 1s cubic-bezier(0.2, 0.7, 0.2, 1.2) both,
+    eg-vader-glow 4.2s ease-in-out infinite;
+}
+.eg-vader-text {
+  margin: 0;
+  position: relative;
+  z-index: 2;
+  font-family: 'Times New Roman', serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: clamp(24px, 5vw, 52px);
+  color: #ff2b2b;
+  text-shadow: 0 0 18px #ff0000;
+  text-align: center;
+  animation: eg-rise 0.5s ease both, eg-text-menace 3.4s ease-in-out 0.5s infinite;
+}
+.eg-escape {
+  margin-top: 8px;
+  position: relative;
+  z-index: 2;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #bbb;
+  background: #151515;
+  border: 1px solid #444;
+  font-size: 14px;
+}
+.eg-escape:hover { color: #fff; border-color: #ff2b2b; }
+
+/* ---- keyframes ---- */
+@keyframes eg-zoom-in {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.4) rotate(-6deg); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); }
+}
+@keyframes eg-pop {
+  from { opacity: 0; transform: translateX(-50%) scale(0.7); }
+  to { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+/* centred grid items (Vader text) — no translateX shift */
+@keyframes eg-rise {
+  from { opacity: 0; transform: scale(0.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes eg-glow {
+  0%, 100% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 6px 16px rgba(0, 0, 0, 0.4); }
+  50% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 7px 24px rgba(120, 230, 70, 0.85); }
+}
+@keyframes eg-wobble {
+  0%, 100% { transform: translate(-50%, -50%) rotate(0); }
+  25% { transform: translate(-50%, -50%) rotate(-9deg); }
+  75% { transform: translate(-50%, -50%) rotate(9deg); }
+}
+@keyframes eg-flash {
+  0% { opacity: 0; }
+  8% { opacity: 0.95; }
+  16% { opacity: 0.1; }
+  26% { opacity: 0.75; }
+  44% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes eg-shake {
+  10%, 90% { transform: translate(-1px, 0); }
+  20%, 80% { transform: translate(4px, 0); }
+  30%, 50%, 70% { transform: translate(-7px, 0); }
+  40%, 60% { transform: translate(7px, 0); }
+}
+@keyframes eg-vader-in {
+  from { opacity: 0; transform: scale(0.3); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ---- "more sinister" dark-side layers ---- */
+.eg-darkscene::before { /* pulsing red glow — the heartbeat */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(48% 44% at 50% 42%, rgba(255, 0, 0, 0.3), rgba(120, 0, 0, 0.08) 46%, transparent 70%);
+  animation: eg-throb 4.2s ease-in-out infinite;
+}
+.eg-darkscene::after { /* heavy red vignette — closing in */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(125% 125% at 50% 48%, transparent 40%, rgba(45, 0, 0, 0.55) 72%, rgba(0, 0, 0, 0.96) 100%);
+}
+.eg-ember {
+  position: absolute;
+  bottom: -12px;
+  z-index: 1;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ff4500;
+  box-shadow: 0 0 8px 1px #ff5a00;
+  opacity: 0;
+  animation: eg-ember-rise linear infinite;
+}
+.eg-subtitle {
+  margin: -2px 0 0;
+  position: relative;
+  z-index: 2;
+  min-height: 1.4em;
+  font-family: 'Times New Roman', serif;
+  letter-spacing: 1px;
+  font-size: clamp(14px, 2.4vw, 22px);
+  color: #cf1a1a;
+  text-shadow: 0 0 12px rgba(255, 0, 0, 0.7);
+}
+.eg-subtitle::after {
+  content: '▌';
+  animation: eg-caret 0.9s step-end infinite;
+}
+
+/* ---- "turn on sound" hint — a different badge per side ---- */
+.eg-sound {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: clamp(13px, 1.8vw, 17px);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.eg-sound-light { /* XP tooltip / balloon-tip */
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  color: #000;
+  background: #ffffe1;
+  border: 1px solid #000;
+  border-radius: 4px;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+  animation: eg-sound-wiggle 1.5s ease-in-out infinite;
+}
+.eg-sound-dark { /* ominous, dark-side */
+  font-family: 'Times New Roman', serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ff3b3b;
+  background: rgba(22, 0, 0, 0.62);
+  border: 1px solid #6b0000;
+  text-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
+  animation: eg-sound-throb 2.4s ease-in-out infinite;
+}
+@keyframes eg-sound-wiggle {
+  0%, 100% { transform: translateX(-50%) rotate(-3deg); }
+  50% { transform: translateX(-50%) rotate(3deg); }
+}
+@keyframes eg-sound-throb {
+  0%, 100% { box-shadow: 0 0 12px rgba(255, 0, 0, 0.35); }
+  50% { box-shadow: 0 0 28px rgba(255, 0, 0, 0.8); }
+}
+
+@keyframes eg-throb {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+@keyframes eg-vader-creep {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+@keyframes eg-vader-glow {
+  0%, 100% { filter: drop-shadow(0 0 22px rgba(255, 0, 0, 0.65)); }
+  50% { filter: drop-shadow(0 0 50px rgba(255, 0, 0, 1)); }
+}
+@keyframes eg-text-menace {
+  0%, 100% { text-shadow: 0 0 14px #ff0000, 0 0 30px rgba(255, 0, 0, 0.5); }
+  50% { text-shadow: 0 0 26px #ff0000, 0 0 64px rgba(255, 0, 0, 0.85); }
+  72%, 74% { opacity: 0.78; }
+  73% { opacity: 1; }
+}
+@keyframes eg-ember-rise {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  12% { opacity: 0.9; }
+  85% { opacity: 0.5; }
+  100% { transform: translateY(-102vh) scale(0.3); opacity: 0; }
+}
+@keyframes eg-caret {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eg-root.eg-turning,
+  .eg-xpwin,
+  .eg-vader,
+  .eg-vader-wrap,
+  .eg-vader-text,
+  .eg-darkscene::before,
+  .eg-sound-light,
+  .eg-sound-dark,
+  .eg-cta { animation: none !important; }
+  .eg-root.eg-turning::after,
+  .eg-ember { display: none; }
+}

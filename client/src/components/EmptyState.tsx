@@ -30,7 +30,7 @@ export function EmptyState({ onAdd, onDemo, onBigDemo }: Props) {
             onClick={onBigDemo}
             className="rounded border border-line px-4 py-2 text-sm text-subtle hover:bg-elevated"
           >
-            Load 20-widget demo
+            Load 21-widget demo
           </button>
         </div>
       </div>

@@ -144,7 +144,7 @@ test('loadDemoLayout creates five example widgets incl. an error-state demo', as
   expect(errored?.config.demoError).toBe(true);
 });
 
-test('loadBigDemo creates twenty varied widgets', async () => {
+test('loadBigDemo creates twenty-one widgets incl. an error-state demo', async () => {
   let n = 0;
   mockApi.mockImplementation((path: string, opts?: { method?: string; body?: string }) => {
     if (path === '/widgets' && opts?.method === 'POST') {
@@ -155,8 +155,10 @@ test('loadBigDemo creates twenty varied widgets', async () => {
   });
   const d = newStore();
   await d.loadBigDemo();
-  expect(d.root.widgets.size).toBe(20);
-  expect(leavesOf(d.layout)).toHaveLength(20);
+  expect(d.root.widgets.size).toBe(21);
+  expect(leavesOf(d.layout)).toHaveLength(21);
+  const errored = [...d.root.widgets.values()].find((w) => w.error != null);
+  expect(errored?.config.demoError).toBe(true);
 });
 
 test('retryWidget reloads history and clears the loading flag', async () => {
